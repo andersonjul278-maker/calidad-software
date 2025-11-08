@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calidad de Software - Proyecto Académico</title>
+
+    <!-- React, Babel y Tailwind -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-900 text-gray-100 font-sans">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      function App() {
+        const [practicas, setPracticas] = React.useState({
+          pruebas: false,
+          documentacion: false,
+          versionamiento: false,
+          seguridad: false,
+          mantenibilidad: false,
+        });
+
+        const puntaje = Object.values(practicas).filter(Boolean).length * 20;
+
+        const toggle = (key) => {
+          setPracticas({ ...practicas, [key]: !practicas[key] });
+        };
+
+        return (
+          <div className="min-h-screen">
+            {/* Encabezado */}
+            <header className="bg-gray-800 py-10 border-b border-gray-700 text-center shadow-lg">
+              <h1 className="text-4xl font-bold text-blue-400">
+                Calidad de Software
+              </h1>
+              <p className="mt-2 text-gray-400 text-lg">
+                Proyecto académico — Ingeniería de Sistemas
+              </p>
+            </header>
+
+            {/* Contenido */}
+            <main className="max-w-5xl mx-auto p-8 space-y-10">
+              {/* Introducción */}
+              <section>
+                <h2 className="text-3xl font-semibold text-blue-300 mb-3">
+                  Introducción
+                </h2>
+                <p className="text-gray-300 leading-relaxed">
+                  En el ámbito del desarrollo de software, la{" "}
+                  <strong>calidad</strong> es un factor esencial que determina
+                  la eficiencia, confiabilidad y sostenibilidad de un sistema.
+                  Este proyecto busca contextualizar el concepto de calidad de
+                  software dentro de los entornos educativos y profesionales,
+                  promoviendo las buenas prácticas de ingeniería para garantizar
+                  productos tecnológicos de alto nivel.
+                </p>
+              </section>
+
+              {/* Objetivos */}
+              <section>
+                <h2 className="text-3xl font-semibold text-blue-300 mb-3">
+                  Objetivos del Proyecto
+                </h2>
+                <ul className="list-disc list-inside text-gray-300 space-y-2">
+                  <li>
+                    Comprender el significado y la importancia de la calidad de
+                    software.
+                  </li>
+                  <li>
+                    Identificar los modelos y estándares que guían la medición
+                    de la calidad.
+                  </li>
+                  <li>
+                    Aplicar buenas prácticas en proyectos educativos y entornos
+                    reales.
+                  </li>
+                  <li>
+                    Evaluar la madurez del desarrollo a través de un simulador
+                    interactivo.
+                  </li>
+                </ul>
+              </section>
+
+              {/* Importancia */}
+              <section>
+                <h2 className="text-3xl font-semibold text-blue-300 mb-3">
+                  Importancia de la Calidad de Software
+                </h2>
+                <p className="text-gray-300 leading-relaxed">
+                  La calidad de software no solo se relaciona con el correcto
+                  funcionamiento de una aplicación, sino también con la
+                  satisfacción del usuario, la eficiencia de los recursos y la
+                  facilidad de mantenimiento. En proyectos reales, mantener
+                  altos niveles de calidad reduce errores, costos de soporte y
+                  retrabajos, mientras mejora la reputación del equipo de
+                  desarrollo y la confianza del cliente.
+                </p>
+              </section>
+
+              {/* Modelos y estándares */}
+              <section>
+                <h2 className="text-3xl font-semibold text-blue-300 mb-3">
+                  Modelos y Estándares
+                </h2>
+                <p className="text-gray-300 mb-4 leading-relaxed">
+                  Para garantizar la calidad de software existen marcos de
+                  referencia internacionales que proporcionan criterios
+                  técnicos, metodológicos y de gestión. Entre los más
+                  relevantes se encuentran:
+                </p>
+                <div className="bg-gray-800 p-5 rounded-xl border border-gray-700 shadow">
+                  <ul className="list-disc list-inside text-gray-300 space-y-2">
+                    <li>
+                      <strong>ISO/IEC 25010:</strong> Modelo que define ocho
+                      características de calidad: funcionalidad, fiabilidad,
+                      usabilidad, rendimiento, mantenibilidad, seguridad,
+                      compatibilidad y portabilidad.
+                    </li>
+                    <li>
+                      <strong>CMMI (Capability Maturity Model Integration):</strong>{" "}
+                      Estándar que evalúa la madurez de los procesos de
+                      desarrollo y promueve la mejora continua.
+                    </li>
+                    <li>
+                      <strong>IEEE 730:</strong> Norma enfocada en la gestión y
+                      aseguramiento de la calidad del software durante todo su
+                      ciclo de vida.
+                    </li>
+                  </ul>
+                </div>
+              </section>
+
+              {/* Beneficios */}
+              <section>
+                <h2 className="text-3xl font-semibold text-blue-300 mb-3">
+                  Beneficios de Aplicar Buenas Prácticas
+                </h2>
+                <p className="text-gray-300 leading-relaxed mb-3">
+                  Incorporar estándares y buenas prácticas de calidad en el
+                  desarrollo de software permite obtener ventajas tanto técnicas
+                  como organizacionales:
+                </p>
+                <ul className="list-disc list-inside text-gray-300 space-y-2">
+                  <li>Reducción de errores y fallos críticos en producción.</li>
+                  <li>Mejora en la seguridad y protección de datos.</li>
+                  <li>
+                    Mayor mantenibilidad y escalabilidad del producto a largo
+                    plazo.
+                  </li>
+                  <li>
+                    Incremento de la productividad y coordinación del equipo de
+                    desarrollo.
+                  </li>
+                  <li>
+                    Cumplimiento de estándares académicos e industriales
+                    internacionales.
+                  </li>
+                </ul>
+              </section>
+
+              {/* Evaluador */}
+              <section>
+                <h2 className="text-3xl font-semibold text-blue-300 mb-3">
+                  Evaluador Interactivo de Buenas Prácticas
+                </h2>
+                <p className="text-gray-400 mb-4">
+                  Marca las prácticas que implementas en tu proyecto para medir
+                  su nivel de calidad:
+                </p>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {Object.keys(practicas).map((key) => (
+                    <label
+                      key={key}
+                      onClick={() => toggle(key)}
+                      className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition ${
+                        practicas[key]
+                          ? "bg-blue-600/40 border border-blue-400"
+                          : "bg-gray-700/40 border border-gray-600"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={practicas[key]}
+                        readOnly
+                        className="accent-blue-400"
+                      />
+                      <span className="capitalize">{key}</span>
+                    </label>
+                  ))}
+                </div>
+
+                <div className="mt-6 text-center">
+                  <h4 className="text-2xl font-bold text-blue-400">
+                    Nivel de calidad: {puntaje}%
+                  </h4>
+                  <p className="text-gray-400 mt-2">
+                    {puntaje === 0
+                      ? "Aún no aplicas prácticas de calidad."
+                      : puntaje < 80
+                      ? "Vas por buen camino, pero aún hay margen de mejora."
+                      : "Excelente trabajo, aplicas un nivel de calidad sobresaliente."}
+                  </p>
+                </div>
+              </section>
+            </main>
+
+            {/* Footer */}
+            <footer className="text-center py-8 border-t border-gray-800 mt-8 text-gray-500 text-sm">
+              <p>
+                Proyecto académico desarrollado por <strong>Anderson Rativa</strong> — 2025
+              </p>
+            </footer>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
